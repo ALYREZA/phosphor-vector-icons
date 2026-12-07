@@ -50,6 +50,8 @@ jobs:
           pnpm --filter phosphor-vector-icons exec npm version patch --no-git-tag-version
           git add -A
           git commit -m "chore: update phosphor icons"
+          # Remote may have moved since checkout (manual pushes / overlapping runs).
+          git pull --rebase origin main
           git push
 
           version=$(node -p "require('./packages/phosphor-icons/package.json').version")
